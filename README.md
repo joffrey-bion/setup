@@ -48,7 +48,7 @@ future `D:\`).
 
 > More info on the [official Windows page](https://learn.microsoft.com/en-us/windows/dev-drive/).
 
-Then, create the file structure by running [setup-dev-drive.ps1](install/setup-dev-drive.ps1) in PowerShell.
+Then, create the file structure by running [setup-dev-drive.ps1](setup/setup-dev-drive.ps1) in PowerShell.
 
 ## Install WSL2 (before Docker Desktop)
 
@@ -66,7 +66,7 @@ Then, create the file structure by running [setup-dev-drive.ps1](install/setup-d
 
 ## Install software
 
-Run [install-base.ps1](install/install-base.ps1) and optionally [install-jetbrains.ps1](install/install-jetbrains.ps1)
+Run [install-base.ps1](setup/install-base.ps1) and optionally [install-jetbrains.ps1](setup/install-jetbrains.ps1)
 in an admin PowerShell.
 
 ## Chrome
