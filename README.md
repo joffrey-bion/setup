@@ -21,20 +21,23 @@ If the USB drive is not available, create a new drive following the instructions
 3. Select the normal mode
 4. Select `unattended-debloated.xml` to install a debloated Windows (cleaned by Winhance)
 
-## Setup Windows with custom user dir
+> [!TIP]
+> On the `Name your device` page, enter your PC name and select `Show advanced options`.
+> There, you can customize the `User folder name` before continuing with your Microsoft account.
 
-Follow the initial boot until asked to log in with your Microsoft Account.
-
-DO NOT LOG IN YET.
-
-Press `Shift+F10` to open the `Command Prompt` and run the following commands:
-
-```cmd
-cd oobe
-SetDefaultUserFolder.cmd joffrey
-```
-
-Then close the Command Prompt and carry on with the MS account login.
+> [!NOTE]
+> The debloat answer file will do the following:
+>
+> * Basic "autounattend" configuration to go through the Windows installation process faster:
+>    * Auto-accepts Terms and Conditions
+>    * Sets language/region settings to English with sane Time and currency formats
+>    * Sets the US International keyboard layout
+>    * It does NOT: format the drive (this is still interactive)
+> * Remove a bunch of pre-installed bloat software (including Edge) 
+> * Configures lots of Windows features and settings (disabling ads/promotion, improving privacy and performance, and 
+>   some general custom preferences)
+> * Pre-downloads the `setup` folder from this repository, to make it easier to install software after the Windows
+>   re-installation.
 
 ## Update Windows
 

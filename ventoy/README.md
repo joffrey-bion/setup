@@ -47,15 +47,7 @@ This file is created with [Winhance](https://winhance.net), which is a powerful 
 to debloat and configure Windows.
 
 The `unattended-debloated.xml` file can be imported in Winhance to edit and re-export as needed.
-
-It contains, among other things:
-
-* a bunch of bloat software to remove
-* configuration for lots of Windows features and settings (in particular disabling annoying things like ads)
-* basic autounattend configuration to go through the Windows installation process faster
-  (no T&C, language/region settings, etc.)
-* a post-install script that pre-downloads the `setup` folder from this repository, to make it easier to install 
-  software after the Windows re-installation
+See the main [README.md](../README.md) to have some rough idea of what the current answre file contains.
 
 # Using the Ventoy disk
 
