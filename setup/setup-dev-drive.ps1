@@ -9,17 +9,18 @@ if (-not ($status -match 'is a trusted developer volume|is formatted as a develo
     throw 'D: is not a Windows Dev Drive.'
 }
 
-mkdir D:\projects
-mkdir D:\projects\jetbrains
-mkdir D:\projects\perso
+# Using -Force to make the script idempotent
+mkdir -Force D:\projects
+mkdir -Force D:\projects\jetbrains
+mkdir -Force D:\projects\perso
 
-mkdir D:\packages
-mkdir D:\packages\cargo
-mkdir D:\packages\gradle
-mkdir D:\packages\konan
-mkdir D:\packages\maven
-mkdir D:\packages\npm
-mkdir D:\packages\yarn
+mkdir -Force D:\packages
+mkdir -Force D:\packages\cargo
+mkdir -Force D:\packages\gradle
+mkdir -Force D:\packages\konan
+mkdir -Force D:\packages\maven
+mkdir -Force D:\packages\npm
+mkdir -Force D:\packages\yarn
 
 setx /M CARGO_HOME "D:\packages\cargo"
 setx /M GRADLE_USER_HOME "D:\packages\gradle"
@@ -28,7 +29,7 @@ setx /M MAVEN_OPTS "-Dmaven.repo.local=D:\packages\maven"
 setx /M npm_config_cache "D:\packages\npm"
 setx /M YARN_CACHE_FOLDER "D:\packages\yarn"
 
-mkdir "$env:USERPROFILE\.m2"
+mkdir -Force "$env:USERPROFILE\.m2"
 @"
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
