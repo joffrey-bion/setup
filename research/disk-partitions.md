@@ -29,6 +29,19 @@ Sources:
 * the [official Windows API docs for partition GUIDs](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-partition_information_gpt)
 * the Recovery partition file system requirement is not directly specified, but Windows creates it as NTFS by default, and recovery tools expect NTFS features.
 
+## Notes on unattended partitioning
+
+Answer files generally use a different order: the recovery partition comes *first* (before the ESP), and the Windows 
+partition is last. The unattend `DiskConfiguration` format cannot express "Windows takes the rest of the disk minus the
+recovery partition" (the equivalent of diskpart's `shrink`), so the only partition that can claim all the remaining 
+space is the last one, which has to be Windows. 
+
+This matches Microsoft's own unattend sample on the
+[CreatePartition Type page](https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/microsoft-windows-setup-diskconfiguration-disk-createpartitions-createpartition-type).
+
+The Windows partition can then be shrunk (e.g. during the installation's specialize pass) to make space for other data
+partitions (such as a Dev Drive `D:`).
+
 ## Sample Diskpart script
 
 Here is a typical Diskpart script to set up a disk meant for Windows 11, without extra data partitions:

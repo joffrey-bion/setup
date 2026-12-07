@@ -16,44 +16,36 @@ Sensitive backup files to restore are placed in another (private) repository cal
 If the USB drive is not available, create a new drive following the instructions in 
 [ventoy/README.md](./ventoy/README.md).
 
-1. Boot from the USB drive
-2. Select the Windows 11 image corresponding to the matchine's architecture (e.g. x64)
+1. Boot from the USB drive (you might need to customize the boot order in your BIOS)
+2. Select the Windows 11 image corresponding to the machine's architecture (e.g. x64)
 3. Select the normal mode
-4. Select `unattended-debloated.xml` to install a debloated Windows (cleaned by Winhance)
+4. Select `unattended-debloated-wsl-dev-drive.xml` to install a debloated Windows (cleaned by Winhance)
 
 > [!TIP]
 > On the `Name your device` page, enter your PC name and select `Show advanced options`.
 > There, you can customize the `User folder name` before continuing with your Microsoft account.
 
-> [!NOTE]
-> The debloat answer file will do the following:
->
-> * Basic "autounattend" configuration to go through the Windows installation process faster:
->    * Auto-accepts Terms and Conditions
->    * Sets language/region settings to English with sane Time and currency formats
->    * Sets the US International keyboard layout
->    * It does NOT: format the drive (this is still interactive)
-> * Remove a bunch of pre-installed bloat software (including Edge) 
-> * Configures lots of Windows features and settings (disabling ads/promotion, improving privacy and performance, and 
->   some general custom preferences)
-> * Pre-downloads the `setup` folder from this repository, to make it easier to install software after the Windows
->   re-installation.
+### What will automatically happen
+
+The `unattended-debloated-wsl-dev-drive.xml` will do the following actions automatically:
+
+* Basic unattended configuration to go through the Windows installation process faster:
+   * Auto-accepts Terms and Conditions
+   * Sets language/region settings to English with sane time and currency formats
+   * Sets the US International keyboard layout
+   * Wipes disk 0 and partitions it automatically: recovery + system partitions, then `C:\` for Windows.
+     If the disk is large enough (`C:\` would be at least 600GB), `C:\` is limited to 512GB and the rest of the disk
+     becomes `D:\`, a [dev drive](https://learn.microsoft.com/en-us/windows/dev-drive/) (ReFS)
+* Remove a bunch of pre-installed bloat software (including Edge) 
+* Configures lots of Windows features and settings (disabling ads/promotion, improving privacy and performance, and 
+  some general custom preferences). Notably, it enables the  `VirtualMachinePlatform` required to install WSL without restart.
+* Downloads the `setup` folder from this repository and runs `setup/start.ps1` to install WSL and basic software.
 
 ## Update Windows
 
 [Open Windows Update](https://intradeus.github.io/http-protocol-redirector/?r=ms-settings:windowsupdate) and check and install updates.
 
-## Setup a dev drive D:\
-
-Go to [Settings > Storage > Disks & volumes](https://intradeus.github.io/http-protocol-redirector/?r=ms-settings:disksandvolumes)
-and create a dev drive `D:` from there (you can shrink the current `C:\` partition to create unallocated space for the 
-future `D:\`).
-
-> More info on the [official Windows page](https://learn.microsoft.com/en-us/windows/dev-drive/).
-
-Then, create the file structure by running [setup-dev-drive.ps1](setup/setup-dev-drive.ps1) in PowerShell.
-
-## Install WSL2 (before Docker Desktop)
+## Install a WSL distro
 
 1. Open an admin PowerShell
 2. Run `wsl --install` to install WSL itself (and the default Ubuntu distro)

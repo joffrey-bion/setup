@@ -26,7 +26,7 @@
             "alias": "MOK Manager (for Secure Boot key enrollment)"
         },
         {
-            "image": "/scripts/unattended-debloated.xml",
+            "image": "/scripts/unattended-debloated-wsl-dev-drive.xml",
             "alias": "Debloated Windows with opinionated settings, interactive partition setup"
         },
         {
@@ -59,7 +59,7 @@
         {
             "parent": "/ISO/Windows",
             "template":[
-                "/scripts/unattended-debloated.xml",
+                "/scripts/unattended-debloated-wsl-dev-drive.xml",
                 "/scripts/unattended-basic.xml",
                 "/scripts/unattended-usintl-nl-pro-singlepart.xml"
             ]

@@ -44,12 +44,13 @@ Here is a description of the different parts:
 
 ## Debloating with Winhance
 
-One of the answer files that we can reinstall from (see above) is `usb-overlay/scripts/unattended-debloated.xml`.
+One of the answer files that we can reinstall from (see above) is 
+`usb-overlay/scripts/unattended-debloated-wsl-dev-drive.xml`.
 This file is created with [Winhance](https://winhance.net), which is a powerful utility that allows configuring how
 to debloat and configure Windows.
 
-The `unattended-debloated.xml` file can be imported in Winhance to edit and re-export as needed.
-See the main [README.md](../README.md) to have some rough idea of what the current answre file contains.
+The `unattended-debloated-wsl-dev-drive.xml` file can be imported in Winhance to edit and re-export as needed.
+See the main [README.md](../README.md) to have some rough idea of what the current answer file contains.
 
 # Using the Ventoy disk
 
