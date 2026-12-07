@@ -8,6 +8,8 @@
 1. Download & extract Ventoy from https://www.ventoy.net/en/download.html
 2. Download the desired Windows ISO image(s) from https://www.microsoft.com/en-us/software-download/windows11.
    It's possible to create a USB drive that supports both x64 and arm64 images, so you can download both.
+    * Select the (only) ISO image
+    * Choose the `English (United States)` language (it has to match the autounattend answer file configuration)
 3. Plug in a USB drive big enough to hold the downloaded Windows ISO images. 
    Usually ~8GB for each image, and probably 2 images for x64 and arm64.
 4. Run `Ventoy2Disk.exe`; it will start a small GUI.
@@ -26,8 +28,8 @@ I already did this and created a `ventoy.json` config, which goes together with 
 > This pre-recorded configuration expects the following paths from the steps above:
 > ```
 > /ISO/Tools/MokManager.efi
-> /ISO/Windows/Win11_25H2_English_x64.iso
-> /ISO/Windows/Win11_25H2_English_Arm64.iso
+> /ISO/Windows/Windows11_Client_x64_en-us_26300_9457.iso
+> /ISO/Windows/Windows11_Client_arm64_en-us_26300_9457.iso
 > ```
 
 To apply all this, **copy the `usb-overlay` directory's contents from this repo to the root of the `Ventoy` partition.**
