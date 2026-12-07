@@ -38,7 +38,24 @@ Here is a description of the different parts:
   It references the ISO images and scripts by path, so don't forget to keep it in sync.
 * `ventoy/themes`: Ventoy themes, see https://github.com/ventoy/Ventoy/wiki/Theme-Development
 * `scripts/unattended-*.xml`: A bunch of unattended XML scripts to streamline Windows installation
-  (with more or less opinionated choices). 
+  (with more or less opinionated choices, see below).
+
+## Debloating with Winhance
+
+One of the answer files that we can reinstall from (see above) is `usb-overlay/scripts/unattended-debloated.xml`.
+This file is created with [Winhance](https://winhance.net), which is a powerful utility that allows configuring how
+to debloat and configure Windows.
+
+The `unattended-debloated.xml` file can be imported in Winhance to edit and re-export as needed.
+
+It contains, among other things:
+
+* a bunch of bloat software to remove
+* configuration for lots of Windows features and settings (in particular disabling annoying things like ads)
+* basic autounattend configuration to go through the Windows installation process faster
+  (no T&C, language/region settings, etc.)
+* a post-install script that pre-downloads the `setup` folder from this repository, to make it easier to install 
+  software after the Windows re-installation
 
 # Using the Ventoy disk
 
