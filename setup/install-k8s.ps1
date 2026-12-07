@@ -1,6 +1,5 @@
 winget install -e --id Kubernetes.kubectl
 winget install -e --id Helm.Helm
-winget install -e --id DigitalOcean.Doctl
 
 # Krew allows managing kubectl plugins, see https://krew.sigs.k8s.io/
 winget install -e --id Kubernetes.krew
