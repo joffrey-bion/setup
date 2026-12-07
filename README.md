@@ -11,6 +11,16 @@ Sensitive backup files to restore are placed in another (private) repository cal
 > **Before you reset!** 
 > You have probably forgotten something. Go check the [before-reset checklist](./before-reset.md) first.
 
+## Boot from the Ventoy USB drive
+
+If the USB drive is not available, create a new drive following the instructions in 
+[ventoy/README.md](./ventoy/README.md).
+
+1. Boot from the USB drive
+2. Select the Windows 11 image corresponding to the matchine's architecture (e.g. x64)
+3. Select the normal mode
+4. Select `unattended-debloated.xml` to install a debloated Windows (cleaned by Winhance)
+
 ## Setup Windows with custom user dir
 
 Follow the initial boot until asked to log in with your Microsoft Account.
@@ -29,82 +39,6 @@ Then close the Command Prompt and carry on with the MS account login.
 ## Update Windows
 
 [Open Windows Update](https://intradeus.github.io/http-protocol-redirector/?r=ms-settings:windowsupdate) and check and install updates.
-
-## Debloat Windows
-
-Unpin / uninstall all unnecessary pre-installed apps (OneDrive, weather, news, to-do, ...)
-
-```powershell
-winget uninstall "Copilot"
-winget uninstall "Dell SupportAssist Remediation"
-winget uninstall "Dell Customer Connect"
-winget uninstall "Dell Mobile Connect 3.3"
-winget uninstall "LinkedIn"
-winget uninstall "Mail and Calendar"
-winget uninstall "Microsoft 365 Copilot"
-winget uninstall "Microsoft Bing"
-winget uninstall "Microsoft Clipchamp"
-winget uninstall "Microsoft Family"
-winget uninstall "Microsoft People"
-winget uninstall "Microsoft Sticky Notes"
-winget uninstall Microsoft.Teams
-winget uninstall Microsoft.Teams.Free
-winget uninstall "Microsoft To Do"
-winget uninstall "Movies & TV"
-winget uninstall "My Dell"
-winget uninstall "News"
-winget uninstall OneDrive
-winget uninstall "OneNote for Windows 10"
-winget uninstall "Outlook for Windows"
-winget uninstall "Phone Link"
-winget uninstall "Power Automate"
-winget uninstall "Skype"
-winget uninstall "WebAdvisor by McAfee"
-winget uninstall "Windows Notepad"
-```
-  
-Run Win11Debloat to disable unwanted features and configure basic things:
-
-```powershell
-& ([scriptblock]::Create((irm "https://debloat.raphi.re/"))) `
--LogPath %userprofile%\debloat.log `
--ClearStartAllUsers `
--CombineMMTaskbarAlways `
--CombineTaskbarAlways `
--CreateRestorePoint `
--DisableBing `
--DisableBitlockerAutoEncryption `
--DisableClickToDo `
--DisableCopilot `
--DisableDVR `
--DisableDeliveryOptimization `
--DisableDesktopSpotlight `
--DisableDragTray `
--DisableEdgeAI `
--DisableEdgeAds `
--DisableGameBarIntegration `
--DisableLockscreenTips `
--DisableNotepadAI `
--DisablePaintAI `
--DisableRecall `
--DisableSearchHistory `
--DisableSettings365Ads `
--DisableStartPhoneLink `
--DisableStartRecommended `
--DisableStickyKeys `
--DisableSuggestions `
--DisableTelemetry `
--EnableDarkMode `
--EnableEndTask `
--ExplorerToDownloads `
--HideDupliDrive `
--HideGallery `
--HideHome `
--HideSearchTb `
--MMTaskbarModeAll `
--ShowHiddenFolders `
--ShowKnownFileExt
-```
 
 ## Setup a dev drive D:\
 
