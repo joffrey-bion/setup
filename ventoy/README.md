@@ -30,7 +30,7 @@ I already did this and created a `ventoy.json` config, which goes together with 
 > /ISO/Windows/Win11_25H2_English_Arm64.iso
 > ```
 
-To apply all this, copy the `usb-overlay` directory's contents from this repo to the root of the `Ventoy` partition.
+To apply all this, **copy the `usb-overlay` directory's contents from this repo to the root of the `Ventoy` partition.**
 
 Here is a description of the different parts:
 
