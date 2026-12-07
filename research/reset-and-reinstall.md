@@ -45,4 +45,5 @@ Small downside:
 * on Dell machines specifically, there is some extra hassle (we need to disable or change the mode of Secure Boot
   temporarily to allow enrolling the key). See [this issue](https://github.com/ventoy/Ventoy/issues/2902) for more 
   details.
-Workarounds are described in [ventoy.md](ventoy.md).
+
+The details on how to use Ventoy are documented in [ventoy/README.md](../ventoy/README.md).

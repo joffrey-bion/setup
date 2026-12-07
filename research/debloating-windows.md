@@ -4,7 +4,7 @@
 
 [Win11Debloat](https://github.com/Raphire/Win11Debloat) is, at its core, a PowerShell script that removes a lot of
 Windows 11 bloatware and can deactivate unwanted features.
-It offers plently of customization through command line options.
+It offers plenty of customization through command line options.
 
 It can also be called via a UI to make things easier when used manually. This downloads the script and runs the UI:
 ```
@@ -59,3 +59,6 @@ Here is an example config that could be suitable (without apps removal):
 [Winhance](https://winhance.net) is the "Windows Enhancement Utility".
 
 It offers both a UI and a CLI to inspect and debloat Windows and deactivate unwanted features.
+
+It is extremely powerful, and comes with built-in features to detect the current configuration, change it, save/restore,
+and even create `autounattend.xml` files and custom Windows ISOs.

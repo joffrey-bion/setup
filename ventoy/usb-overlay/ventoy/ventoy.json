@@ -1,0 +1,68 @@
+{
+    "control":[
+        { "VTOY_DEFAULT_MENU_MODE": "1" },
+        { "VTOY_WIN11_BYPASS_CHECK": "0" },
+        { "VTOY_WIN11_BYPASS_NRO": "0" },
+        { "VTOY_DEFAULT_SEARCH_ROOT": "/ISO" }
+    ],
+    "theme":{
+        "file":[
+            "/ventoy/themes/cyberpunk-arcade/theme.txt"
+        ],
+        "default_file": 1,
+        "gfxmode": "max"
+    },
+    "menu_alias":[
+        {
+            "image": "/ISO/Windows/Win11_25H2_English_x64.iso",
+            "alias": "Windows 11 Multi-edition x64 (English)"
+        },
+        {
+            "image": "/ISO/Windows/Win11_25H2_English_Arm64.iso",
+            "alias": "Windows 11 Multi-edition ARM64 (English)"
+        },
+        {
+            "image": "/ISO/Tools/MokManager.efi",
+            "alias": "MOK Manager (for Secure Boot key enrollment)"
+        },
+        {
+            "image": "/scripts/unattended-debloated.xml",
+            "alias": "Debloated Windows with opinionated settings, interactive partition setup"
+        },
+        {
+            "image": "/scripts/unattended-basic.xml",
+            "alias": "Conservative choices, mostly interactive"
+        },
+        {
+            "image": "/scripts/unattended-usintl-nl-pro-singlepart.xml",
+            "alias": "Opinionated choices. English, US International keyboard, Windows Pro license, single partition formatting."
+        }
+    ],
+    "menu_tip":{
+        "color": "#fdfdfd",
+        "tips":[
+            {
+                "image": "/ISO/Windows/Win11_25H2_English_x64.iso",
+                "tip": "Installs Windows 11 Home or Pro on an x64 machine"
+            },
+            {
+                "image": "/ISO/Windows/Win11_25H2_English_Arm64.iso",
+                "tip": "Installs Windows 11 Home or Pro on an arm64 machine"
+            },
+            {
+                "image": "/ISO/Tools/MokManager.efi",
+                "tip": "Manages Machine Owner Keys. Use to enroll Ventoy's key in Secure Boot."
+            }
+        ]
+    },
+    "auto_install":[
+        {
+            "parent": "/ISO/Windows",
+            "template":[
+                "/scripts/unattended-debloated.xml",
+                "/scripts/unattended-basic.xml",
+                "/scripts/unattended-usintl-nl-pro-singlepart.xml"
+            ]
+        }
+    ]
+}
