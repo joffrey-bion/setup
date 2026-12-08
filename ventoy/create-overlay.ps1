@@ -33,9 +33,13 @@ function Add-InputLocale([string]$AnswerFile, [string]$InputLocale) {
 
 $answerFile = [IO.File]::ReadAllText($sourcePath)
 
-# Ventoy replaces this variable at boot with the first internal disk, so we never wipe the Ventoy USB drive
-$answerFile = $answerFile.Replace('<DiskID>0</DiskID>', '<DiskID>$$VT_WINDOWS_DISK_1ST_NONUSB$$</DiskID>')
+# Workaround for https://github.com/memstechtips/Winhance/issues/848
+# Ventoy replaces this variable at boot with the first internal disk, so we never wipe the Ventoy drive.
+# We prefer $$VT_WINDOWS_DISK_1ST_NONVTOY$$ over $$VT_WINDOWS_DISK_1ST_NONUSB$$ to make it easier to test in VMs where
+# the Ventoy disk might not be seen as USB.
+$answerFile = $answerFile.Replace('<DiskID>0</DiskID>', '<DiskID>$$VT_WINDOWS_DISK_1ST_NONVTOY$$</DiskID>')
 
+# Workaround for https://github.com/memstechtips/Winhance/issues/839#issuecomment-7481832579
 $keyboardLayout = Get-WinhanceKeyboardLayout $answerFile
 if ($keyboardLayout -match '^[0-9A-Fa-f]{8}$') {
     # InputLocale is "<language ID>:<KLID>", and the language ID is the low word of the KLID
