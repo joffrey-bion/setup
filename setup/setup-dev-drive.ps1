@@ -4,7 +4,20 @@ function Format-Size([long]$Bytes) {
     '{0:N1} GB' -f ($Bytes / 1GB)
 }
 
+<#
+Returns whether the user can answer prompts. Read-Host blocks forever when stdin is redirected to a pipe that is never
+closed, and fails when PowerShell runs with -NonInteractive.
+#>
+function Test-InteractiveSession {
+    $nonInteractiveFlag = [Environment]::GetCommandLineArgs() | Where-Object { $_ -match '^-noni' }
+    [Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not $nonInteractiveFlag
+}
+
 function Confirm-Choice([string]$Question) {
+    if (-not (Test-InteractiveSession)) {
+        Write-Host "$Question [y/N] N (non-interactive session)"
+        return $false
+    }
     (Read-Host "$Question [y/N]") -match '^(y|yes)$'
 }
 
