@@ -46,4 +46,4 @@ Small downside:
   temporarily to allow enrolling the key). See [this issue](https://github.com/ventoy/Ventoy/issues/2902) for more 
   details.
 
-The details on how to use Ventoy are documented in [ventoy/README.md](../ventoy/README.md).
+The details on how to use Ventoy are documented in [ventoy/README.md](../ventoy/how-to-build.md).

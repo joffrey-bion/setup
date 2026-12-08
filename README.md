@@ -14,9 +14,10 @@ Sensitive backup files to restore are placed in another (private) repository cal
 ## Boot from the Ventoy USB drive
 
 If the USB drive is not available, create a new drive following the instructions in 
-[ventoy/README.md](./ventoy/README.md).
+[ventoy/how-to-build.md](ventoy/how-to-build.md).
 
-1. Boot from the USB drive (you might need to customize the boot order in your BIOS)
+1. Boot from the USB drive (you might need to customize the boot order in your BIOS).
+   If you face `Verification Failed: (0x1A) Security Violation`, see [troubleshooting.md](ventoy/troubleshooting.md).
 2. Select the Windows 11 image corresponding to the machine's architecture (e.g. x64)
 3. Select the normal mode
 4. Select `unattended-debloated-wsl-dev-drive.xml` to install a debloated Windows (cleaned by Winhance)
@@ -33,7 +34,7 @@ The `unattended-debloated-wsl-dev-drive.xml` will do the following actions autom
    * Auto-accepts Terms and Conditions
    * Sets language/region settings to English with sane time and currency formats
    * Sets the US International keyboard layout
-   * Wipes disk 0 and partitions it automatically: recovery + system partitions, then `C:\` for Windows.
+   * Wipes the first internal (non-USB) disk and partitions it automatically: recovery + system partitions, then `C:\` for Windows.
      If the disk is large enough (`C:\` would be at least 600GB), `C:\` is limited to 512GB and the rest of the disk
      becomes `D:\`, a [dev drive](https://learn.microsoft.com/en-us/windows/dev-drive/) (ReFS)
 * Remove a bunch of pre-installed bloat software (including Edge) 
