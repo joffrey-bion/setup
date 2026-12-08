@@ -39,8 +39,12 @@ The `unattended-debloated-wsl-dev-drive.xml` will do the following actions autom
      becomes `D:\`, a [dev drive](https://learn.microsoft.com/en-us/windows/dev-drive/) (ReFS)
 * Remove a bunch of pre-installed bloat software (including Edge) 
 * Configures lots of Windows features and settings (disabling ads/promotion, improving privacy and performance, and 
-  some general custom preferences). Notably, it enables the  `VirtualMachinePlatform` required to install WSL without restart.
-* Downloads the `setup` folder from this repository and runs `setup/start.ps1` to install WSL and basic software.
+  some general custom preferences).
+* Enables the  `VirtualMachinePlatform` feature, so `wsl --install` doens't need a restart.
+* Downloads the `setup` folder from this repository to the Desktop, and runs `setup/start.ps1` (to set up the dev
+  drive, and install WSL and basic software) once at the first sign-in after the automatic restart.
+  It runs as admin in a visible window (via a one-time scheduled task), and can be re-run from the Desktop if anything
+  fails.
 
 ## Update Windows
 
