@@ -40,7 +40,8 @@ The `unattended-debloated-wsl-dev-drive.xml` will do the following actions autom
 * Remove a bunch of pre-installed bloat software (including Edge) 
 * Configures lots of Windows features and settings (disabling ads/promotion, improving privacy and performance, and 
   some general custom preferences).
-* Enables the  `VirtualMachinePlatform` feature, so `wsl --install` doens't need a restart.
+* Enables the `VirtualMachinePlatform` feature, so `wsl --install` doesn't need a restart.
+* Sets UTF-8 as the code page for programs that are not Unicode aware (see [below](#set-utf-8-as-default-encoding)).
 * Downloads the `setup` folder from this repository to the Desktop, and runs `setup/start.ps1` (to set up the dev
   drive, and install WSL and basic software) once at the first sign-in after the automatic restart.
   It runs as admin in a visible window (via a one-time scheduled task), and can be re-run from the Desktop if anything
@@ -82,13 +83,6 @@ in an admin PowerShell.
 
 For more sensitive things like SSH and GPG keys, env variables with tokens, etc., head over to the private repo:
 https://github.com/joffrey-bion/backup/
-
-## Set UTF-8 as default encoding
-
-While there is a registry value to edit, it's undocumented and might not be enough.
-The best way is to through the official UI, which is... absurdly Byzantine:
-
-<img width="1168" height="866" alt="image" src="https://github.com/user-attachments/assets/7ed56305-c096-4bd1-94a3-a09723038be4" />
 
 ## JetBrains Toolbox
 
