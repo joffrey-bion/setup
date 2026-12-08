@@ -19,7 +19,7 @@ If the USB drive is not available, create a new drive following the instructions
 1. Boot from the USB drive (you might need to customize the boot order in your BIOS).
    If you face `Verification Failed: (0x1A) Security Violation`, see [troubleshooting.md](ventoy/troubleshooting.md).
 2. Select the Windows 11 image corresponding to the machine's architecture (e.g. x64)
-3. Select the normal mode
+3. Select `Boot in normal mode`
 4. Select `unattended-debloated-wsl-dev-drive.xml` to install a debloated Windows (cleaned by Winhance)
 
 > [!TIP]
