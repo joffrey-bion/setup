@@ -53,22 +53,17 @@ The `unattended-debloated-wsl-dev-drive.xml` will do the following actions autom
 
 ## Install a WSL distro
 
-1. Open an admin PowerShell
-2. Run `wsl --install` to install WSL itself (and the default Ubuntu distro)
-3. Run `wsl --update` to make sure the kernel is the latest (especially if WSL was already installed)
-4. Once Ubuntu started, set up a username and password (independent of the Windows ones, e.g. `jbion`)
-5. Then update the software and distribution:
+WSL itself is already installed and updated by `setup/start.ps1`.
+
+1. Run `wsl --install` in a PowerShell to install the default Ubuntu distro
+2. Once Ubuntu started, set up a username and password (independent of the Windows ones, e.g. `jbion`)
+3. Then update the software and distribution:
    
    ```bash
    sudo apt update && sudo apt upgrade
    ```
 
 (More info in the [official installation doc](https://docs.microsoft.com/en-us/windows/wsl/install))
-
-## Install software
-
-Run [install-base.ps1](setup/install-base.ps1) and optionally [install-jetbrains.ps1](setup/install-jetbrains.ps1)
-in an admin PowerShell.
 
 ## Chrome
 
