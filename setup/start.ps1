@@ -21,6 +21,9 @@ wsl --update
 
 Write-Host "Installing software..."
 
+# Make sure hashes are up-to-date
+winget source update
+
 & (Join-Path $PSScriptRoot "install-base.ps1")
 & (Join-Path $PSScriptRoot "install-k8s.ps1")
 & (Join-Path $PSScriptRoot "install-jetbrains.ps1")
