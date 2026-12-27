@@ -1,7 +1,7 @@
 {
   "Version": "2.0",
-  "WinhanceVersion": "26.12.09",
-  "CreatedAt": "2026-12-18T00:16:11.2711264Z",
+  "WinhanceVersion": "26.12.20",
+  "CreatedAt": "2026-12-27T23:06:00.7095475Z",
   "ComputerName": "NVC00722",
   "TargetBuild": 26300,
   "WindowsApps": {
@@ -607,7 +607,7 @@
           {
             "Id": "explorer-title-bar-window-shake",
             "Name": "Setting_explorer-title-bar-window-shake_Name",
-            "IsSelected": false,
+            "IsSelected": true,
             "InputType": 0
           },
           {
@@ -655,7 +655,7 @@
           {
             "Id": "explorer-customization-show-lnk-extension",
             "Name": "Setting_explorer-customization-show-lnk-extension_Name",
-            "IsSelected": false,
+            "IsSelected": true,
             "InputType": 0
           },
           {
@@ -814,7 +814,7 @@
           {
             "Id": "start-show-recommended-files",
             "Name": "Setting_start-show-recommended-files_Name",
-            "IsSelected": true,
+            "IsSelected": false,
             "InputType": 0
           },
           {
@@ -1062,6 +1062,12 @@
             }
           },
           {
+            "Id": "system-detailed-bsod",
+            "Name": "Setting_system-detailed-bsod_Name",
+            "IsSelected": true,
+            "InputType": 0
+          },
+          {
             "Id": "gaming-game-bar-tips",
             "Name": "Setting_gaming-game-bar-tips_Name",
             "IsSelected": false,
@@ -1270,6 +1276,18 @@
             "Name": "Setting_gaming-ai-fabric-service_Name",
             "InputType": 1,
             "SelectedIndex": 0
+          },
+          {
+            "Id": "gaming-ics-service",
+            "Name": "Setting_gaming-ics-service_Name",
+            "InputType": 1,
+            "SelectedIndex": 1
+          },
+          {
+            "Id": "gaming-storage-service",
+            "Name": "Setting_gaming-storage-service_Name",
+            "InputType": 1,
+            "SelectedIndex": 1
           },
           {
             "Id": "gaming-task-ceip-consolidator",
