@@ -14,7 +14,7 @@ Sensitive backup files to restore are placed in another (private) repository cal
 ## Boot from the Ventoy USB drive
 
 If the USB drive is not available, create a new drive following the instructions in 
-[ventoy/how-to-build.md](ventoy/how-to-build.md).
+[ventoy/how-to-build.md](ventoy/README.md).
 
 1. Boot from the USB drive (you might need to customize the boot order in your BIOS).
    If you face `Verification Failed: (0x1A) Security Violation`, see [troubleshooting.md](ventoy/troubleshooting.md).
@@ -31,21 +31,58 @@ If the USB drive is not available, create a new drive following the instructions
 The `unattended-debloated-wsl-dev-drive.xml` will do the following actions automatically:
 
 * Basic unattended configuration to go through the Windows installation process faster:
-   * Auto-accepts Terms and Conditions
    * Sets language/region settings to English with sane time and currency formats
-   * Sets the US International keyboard layout
-   * Wipes the first internal (non-USB) disk and partitions it automatically: recovery + system partitions, then `C:\` for Windows.
+   * Sets the _United States-International_ keyboard layout
+   * Selects a full re-installation of Windows
+   * Wipes the first non-Ventoy disk and partitions it automatically: recovery + system partitions, then `C:\` for Windows.
      If the disk is large enough (`C:\` would be at least 600GB), `C:\` is limited to 512GB and the rest of the disk
      becomes `D:\`, a [dev drive](https://learn.microsoft.com/en-us/windows/dev-drive/) (ReFS)
-* Remove a bunch of pre-installed bloat software (including Edge) 
+   * Auto-accepts the license agreement (EULA)
+   * Actual Windows installation and reboot
+* Remove a bunch of pre-installed bloatware (including Edge) 
 * Configures lots of Windows features and settings (disabling ads/promotion, improving privacy and performance, and 
   some general custom preferences).
 * Enables the `VirtualMachinePlatform` feature, so `wsl --install` doesn't need a restart.
-* Sets UTF-8 as the code page for programs that are not Unicode aware (see [below](#set-utf-8-as-default-encoding)).
+* Sets UTF-8 as the code page for programs that are not Unicode aware.
 * Downloads the `setup` folder from this repository to the Desktop, and runs `setup/start.ps1` (to set up the dev
   drive, and install WSL and basic software) once at the first sign-in after the automatic restart.
   It runs as admin in a visible window (via a one-time scheduled task), and can be re-run from the Desktop if anything
   fails.
+
+## Manual Windows installation steps (OOBE)
+
+* Network connection
+
+(Wait for critical updates, aka Zero Day Package, unskippable)
+
+* "Name your device" (Device name + user folder name in advanced options)
+
+(Wait for regular updates, ~15-20min, skippable)
+
+* Microsoft Account login ("Unlock your Microsoft experience") -- can be done via the phone's passkey
+* Windows Hello setup (fingerprint login, if available)
+* "Choose privacy settings for your device"
+    * Location services (on, necessary for auto timezone)
+    * Find my device (off)
+    * Diagnostic data (off)
+    * Inking & typing (off)
+    * Personalized offers (off)
+* "Welcome back" -- to restore settings from the MS Account (or _Set up as new PC_)
+
+(Wait for reboot)
+
+* First login
+* "Let's customize your experience"
+  ([Device usage intent](https://learn.microsoft.com/nl-nl/windows-hardware/customize/desktop/oobe-screen-details-in-windows-11#device-usage-intent)
+  page, only if signed in with a Microsoft account earlier)
+* "Use your phone from your PC" (Phone Link?)
+* "Back up your files with OneDrive"
+* "Back up your phone's photos to keep them safe"
+* Browser settings import
+* Microsoft 365 Personal trial
+* Microsoft 365 cloud storage basic
+* "Parental controls are available"
+* "Your PC is ready" (offers optional setup, but nothing more happens)
 
 ## Update Windows
 

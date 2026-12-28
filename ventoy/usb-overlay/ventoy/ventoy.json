@@ -24,14 +24,6 @@
         {
             "image": "/ISO/Tools/MokManager.efi",
             "alias": "MOK Manager (for Secure Boot key enrollment)"
-        },
-        {
-            "image": "/scripts/unattended-basic.xml",
-            "alias": "Conservative choices, mostly interactive"
-        },
-        {
-            "image": "/scripts/unattended-debloated-wsl-dev-drive.xml",
-            "alias": "Debloated Windows with opinionated settings, interactive partition setup"
         }
     ],
     "menu_tip":{

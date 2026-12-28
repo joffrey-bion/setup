@@ -18,7 +18,7 @@ This is the same download flow as the official download page, as implemented by 
 No administrator privileges are needed.
 
 .EXAMPLE
-PS> .\download-isos.ps1 -OutputDir isos
+PS> .\download-win-ISOs.ps1 -OutputDir isos
 #>
 [CmdletBinding()]
 param(

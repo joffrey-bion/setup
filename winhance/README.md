@@ -9,6 +9,6 @@ Some things of note when configuring:
 
 ## Auto-unattend.xml generation
 
-The [generate-autounattend.ps1](generate-autounattend.ps1) script generates 
-[`unattended-winhance.xml`](unattended-winhance.xml) from the checked in config. This answer file can then be used to
-build or update a Ventoy USB drive.
+The answer file used to build the Ventoy USB drive is generated directly from the checked in
+config by [`prepare-usb-overlay.ps1`](../ventoy/prepare-usb-overlay.ps1) (in the `ventoy` folder),
+which invokes the Winhance CLI.
