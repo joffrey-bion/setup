@@ -11,10 +11,11 @@ Sensitive backup files to restore are placed in another (private) repository cal
 > **Before you reset!** 
 > You have probably forgotten something. Go check the [before-reset checklist](./before-reset.md) first.
 
-## Boot from the Ventoy USB drive
+## Reset and re-install Windows
 
-If the USB drive is not available, create a new drive following the instructions in 
-[ventoy/how-to-build.md](ventoy/README.md).
+> [!NOTE]
+> **Prerequisite: you need the Ventoy USB drive built from this repo.**
+> If you don't have it ready, create a new drive following the instructions in [ventoy/README.md](ventoy/README.md).
 
 1. Boot from the USB drive (you might need to customize the boot order in your BIOS).
    If you face `Verification Failed: (0x1A) Security Violation`, see [troubleshooting.md](ventoy/troubleshooting.md).
@@ -26,14 +27,15 @@ If the USB drive is not available, create a new drive following the instructions
 > On the `Name your device` page, enter your PC name and select `Show advanced options`.
 > There, you can customize the `User folder name` before continuing with your Microsoft account.
 
-### What will automatically happen
+<details>
+<summary>What will automatically happen</summary>
 
 The `unattended-debloated-wsl-dev-drive.xml` will do the following actions automatically:
 
 * Basic unattended configuration to go through the Windows installation process faster:
    * Sets language/region settings to English with sane time and currency formats
    * Sets the _United States-International_ keyboard layout
-   * Selects a full re-installation of Windows
+   * Selects a full re-installation of Windows (erase all data)
    * Wipes the first non-Ventoy disk and partitions it automatically: recovery + system partitions, then `C:\` for Windows.
      If the disk is large enough (`C:\` would be at least 600GB), `C:\` is limited to 512GB and the rest of the disk
      becomes `D:\`, a [dev drive](https://learn.microsoft.com/en-us/windows/dev-drive/) (ReFS)
@@ -48,6 +50,7 @@ The `unattended-debloated-wsl-dev-drive.xml` will do the following actions autom
   drive, and install WSL and basic software) once at the first sign-in after the automatic restart.
   It runs as admin in a visible window (via a one-time scheduled task), and can be re-run from the Desktop if anything
   fails.
+</details>
 
 ## Manual Windows installation steps (OOBE)
 
