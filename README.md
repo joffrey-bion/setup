@@ -52,7 +52,8 @@ The `unattended-debloated-wsl-dev-drive.xml` will do the following actions autom
   fails.
 </details>
 
-## Manual Windows installation steps (OOBE)
+<details>
+<summary>What is still done manually</summary>
 
 * Network connection
 
@@ -86,6 +87,7 @@ The `unattended-debloated-wsl-dev-drive.xml` will do the following actions autom
 * Microsoft 365 cloud storage basic
 * "Parental controls are available"
 * "Your PC is ready" (offers optional setup, but nothing more happens)
+</details>
 
 ## Update Windows
 
