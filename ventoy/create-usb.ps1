@@ -21,7 +21,7 @@ PS> .\create-usb.ps1
 #>
 [CmdletBinding()]
 param(
-    # Number of the disk to set up, as shown by Get-Disk (0 is a valid number). If omitted, USB disks are listed for interactive selection.
+    # Number of the disk to set up, as shown by Get-Disk (0 is a valid number). If omitted, disks are listed for interactive selection (all of them with -NoUsbCheck, USB ones otherwise).
     [int]$DiskNumber = -1,
 
     # Ventoy version to download, e.g. '1.1.19'. Defaults to the latest GitHub release. Passed to ventoy.ps1.
@@ -37,7 +37,7 @@ param(
     # Force a Ventoy update instead of an install. The files already on the drive are preserved.
     [switch]$Update,
 
-    # Allow setting up a non-USB disk (e.g. a disk passed through to a VM for testing).
+    # Allow setting up a non-USB disk (e.g. a disk passed through to a VM for testing). When no -DiskNumber is given, all disks are listed for interactive selection instead of only USB ones.
     [switch]$NoUsbCheck,
 
     # Internal: keep the window open at the end (set when the script relaunches itself elevated).
@@ -115,24 +115,31 @@ function Select-TargetDisk {
             throw "Disk $Number ($($disk.FriendlyName)) is not a USB disk (bus type: $($disk.BusType)). Use -NoUsbCheck to target it anyway."
         }
     } else {
-        $candidates = @(Get-Disk | Where-Object { $_.BusType -eq 'USB' })
+        $candidates = @(Get-Disk | Where-Object { $_.BusType -eq 'USB' -or $AllowNonUsb })
         if ($candidates.Count -eq 0) {
-            throw 'No USB disk was found. Plug one in and retry, or pass -DiskNumber with -NoUsbCheck for a non-USB disk (e.g. passed through to a VM).'
+            if ($AllowNonUsb) { throw 'No disk was found.' }
+            throw 'No USB disk was found. Plug one in and retry, or pass -NoUsbCheck to also list non-USB disks.'
         }
-        Write-Host 'USB disks:'
+        Write-Host "$(if ($AllowNonUsb) { 'Disks (USB and non-USB):' } else { 'USB disks:' })"
         foreach ($candidate in $candidates) {
             $letters = (Get-Partition -DiskNumber $candidate.Number -ErrorAction SilentlyContinue |
                 Where-Object DriveLetter | ForEach-Object { "$($_.DriveLetter):" }) -join ', '
             if (-not $letters) { $letters = 'no volumes' }
             $ventoyNote = if (Test-DiskIsVentoy -Number $candidate.Number) { ' [Ventoy detected]' } else { '' }
-            Write-Host ("  Disk {0}: {1} ({2:N1} GB) - {3}{4}" -f $candidate.Number, $candidate.FriendlyName, ($candidate.Size / 1GB), $letters, $ventoyNote)
+            $busNote = if (-not $AllowNonUsb) { '' }
+                elseif ($candidate.BusType -eq 'USB') { ' [USB]' }
+                else { " [non-USB: $($candidate.BusType)]" }
+            Write-Host ("  Disk {0}: {1} ({2:N1} GB) - {3}{4}{5}" -f $candidate.Number, $candidate.FriendlyName, ($candidate.Size / 1GB), $letters, $ventoyNote, $busNote)
         }
         $prompt = 'Enter the number of the disk to set up'
-        if ($candidates.Count -eq 1) { $prompt += " (Enter = $($candidates[0].Number))" }
+        # Never offer a non-USB disk as the Enter default: it must be picked explicitly.
+        $defaultCandidate = if ($candidates.Count -eq 1 -and $candidates[0].BusType -eq 'USB') { $candidates[0] } else { $null }
+        if ($defaultCandidate) { $prompt += " (Enter = $($defaultCandidate.Number))" }
         $answer = Read-Host $prompt
-        if (-not $answer -and $candidates.Count -eq 1) { $answer = "$($candidates[0].Number)" }
+        if (-not $answer -and $defaultCandidate) { $answer = "$($defaultCandidate.Number)" }
+        if (-not $answer) { throw 'No disk was selected.' }
         $disk = $candidates | Where-Object { "$($_.Number)" -eq $answer }
-        if (-not $disk) { throw "No USB disk with number '$answer'." }
+        if (-not $disk) { throw "No disk with number '$answer'." }
     }
 
     $systemDiskNumber = (Get-Partition -DriveLetter $env:SystemDrive[0]).DiskNumber
