@@ -5,9 +5,9 @@
 Sometimes a shortcut doesn't work in your application because something else registered it globally.
 
 The best way to find out who owns that shortcut is [HotKey screener](https://www.ntwind.com/freeware/hotkey-screener.html).
-It can list all global shortcuts and detect which app is responding to it (requires admin priviledge).
+It can list all global shortcuts and detect which app is responding to it (requires admin privileges).
 
-### Common example: <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd>
+### Common example: <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd>
 
 If IntelliJ's extract funtion/method refactoring doesn't respond, it might be that 
 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> is taken by `nvsphelper64.exe` (NVidia's).
