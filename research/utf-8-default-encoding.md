@@ -1,6 +1,6 @@
 # UTF-8 code page for shells
 
-By default, Windows uses the Cp-1252 code page in cmd.exe and powershell.exe, making modern terminal applications
+By default, Windows uses the Cp-1252 code page in `cmd.exe` and `powershell.exe`, making modern terminal applications
 print garbled output.
 
 This can be customized with some "Beta" feature (can you believe this!) through the UI, if you like adventures:
@@ -9,6 +9,10 @@ This can be customized with some "Beta" feature (can you believe this!) through 
 
 There are technically a few registry values we can edit for this, but they're undocumented:
 
+```  
+HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage > ACP
+HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage > OEMCP
+HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage > MACCP
 ```
 
-```
+Setting them to 65001 does the job (after a restart).
