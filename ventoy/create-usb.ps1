@@ -10,7 +10,7 @@ Automates the steps of how-to-build.md:
   into usb-overlay\ISO\Windows when missing or outdated, and updates the ISO paths in ventoy.json
   (prepare-usb-overlay.ps1)
 - copies the usb-overlay configuration (ventoy.json, theme, unattended scripts, ISOs) to the drive
-- copies MokManager.efi from the VTOYEFI partition to /ISO/Tools
+- copies mmx64.efi from the VTOYEFI partition to /ISO/Tools/MokManager.efi
 - checks that all the files referenced by ventoy.json are present on the drive
 
 A full install erases everything on the selected drive, and asks for confirmation first.
@@ -183,8 +183,10 @@ function Copy-MokManagerToUsb {
         return $false
     }
     try {
-        $source = "$letter`:\EFI\BOOT\MokManager.efi"
-        if (-not (Test-Path $source)) { return $false }
+        # Recent Ventoy releases name it mmx64.efi (the shim-standard name); older ones MokManager.efi.
+        $source = @("$letter`:\EFI\BOOT\MokManager.efi", "$letter`:\EFI\BOOT\mmx64.efi") |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+        if (-not $source) { return $false }
         Copy-Item -Path $source -Destination (Join-Path $TargetDir 'MokManager.efi') -Force
         return $true
     } finally {
@@ -264,9 +266,9 @@ try {
     $toolsDir = Join-Path $usbRoot 'ISO\Tools'
     New-Item -ItemType Directory -Path $toolsDir -Force | Out-Null
     if (Copy-MokManagerToUsb -DiskNumber $disk.Number -DataPartitionNumber $dataPartition.PartitionNumber -TargetDir $toolsDir) {
-        Write-Host 'Copied MokManager.efi from the VTOYEFI partition to /ISO/Tools.'
+        Write-Host 'Copied mmx64.efi from the VTOYEFI partition to /ISO/Tools/MokManager.efi.'
     } else {
-        Write-Warning "MokManager.efi was not found in the VTOYEFI partition of disk $($disk.Number). /ISO/Tools/MokManager.efi will be missing (it helps with Secure Boot enrollment on some machines)."
+        Write-Warning "/EFI/BOOT/mmx64.efi was not found in the VTOYEFI partition of disk $($disk.Number). /ISO/Tools/MokManager.efi will be missing (it helps with Secure Boot enrollment on some machines)."
     }
 
     $missingFiles = @(Get-MissingReferencedFiles -UsbRoot $usbRoot -VentoyJsonPath $ventoyJsonPath)
