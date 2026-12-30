@@ -107,6 +107,7 @@ function Test-DiskIsVentoy {
 
 function Select-TargetDisk {
     param([int]$Number = -1, [switch]$AllowNonUsb)
+    $includeNonUsb = [bool]$AllowNonUsb
 
     if ($Number -ge 0) {
         $disk = Get-Disk -Number $Number -ErrorAction SilentlyContinue
@@ -115,20 +116,23 @@ function Select-TargetDisk {
             throw "Disk $Number ($($disk.FriendlyName)) is not a USB disk (bus type: $($disk.BusType)). Use -NoUsbCheck to target it anyway."
         }
     } else {
-        $candidates = @(Get-Disk | Where-Object { $_.BusType -eq 'USB' -or $AllowNonUsb })
-        if ($candidates.Count -eq 0) {
-            if ($AllowNonUsb) { throw 'No disk was found.' }
-            throw 'No USB disk was found. Plug one in and retry, or pass -NoUsbCheck to also list non-USB disks.'
+        $candidates = @(Get-Disk | Where-Object { $_.BusType -eq 'USB' -or $includeNonUsb })
+        if ($candidates.Count -eq 0 -and -not $includeNonUsb) {
+            $wantsNonUsb = Read-Host 'No USB disk was found. Do you want to set up a non-USB disk instead? (y/N)'
+            if ($wantsNonUsb -notmatch '^[yY]') { throw 'No USB disk was found. Plug one in and retry.' }
+            $includeNonUsb = $true
+            $candidates = @(Get-Disk)
         }
-        Write-Host "$(if ($AllowNonUsb) { 'Disks (USB and non-USB):' } else { 'USB disks:' })"
+        if ($candidates.Count -eq 0) { throw 'No disk was found.' }
+        Write-Host "$(if ($includeNonUsb) { 'Disks:' } else { 'USB disks:' })"
         foreach ($candidate in $candidates) {
             $letters = (Get-Partition -DiskNumber $candidate.Number -ErrorAction SilentlyContinue |
                 Where-Object DriveLetter | ForEach-Object { "$($_.DriveLetter):" }) -join ', '
             if (-not $letters) { $letters = 'no volumes' }
             $ventoyNote = if (Test-DiskIsVentoy -Number $candidate.Number) { ' [Ventoy detected]' } else { '' }
-            $busNote = if (-not $AllowNonUsb) { '' }
+            $busNote = if (-not $includeNonUsb) { '' }
                 elseif ($candidate.BusType -eq 'USB') { ' [USB]' }
-                else { " [non-USB: $($candidate.BusType)]" }
+                else { " [Type: $($candidate.BusType)]" }
             Write-Host ("  Disk {0}: {1} ({2:N1} GB) - {3}{4}{5}" -f $candidate.Number, $candidate.FriendlyName, ($candidate.Size / 1GB), $letters, $ventoyNote, $busNote)
         }
         $prompt = 'Enter the number of the disk to set up'
