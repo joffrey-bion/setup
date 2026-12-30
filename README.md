@@ -13,15 +13,13 @@ Sensitive backup files to restore are placed in another (private) repository cal
 
 ## Reset and re-install Windows
 
-> [!NOTE]
-> **Prerequisite: you need the Ventoy USB drive built from this repo.**
-> If you don't have it ready, create a new drive following the instructions in [ventoy/README.md](ventoy/README.md).
-
-1. Boot from the USB drive (you might need to customize the boot order in your BIOS).
+1. Get the Ventoy USB drive built from this repo.
+   If you don't have it ready, create a new drive following the instructions in [ventoy/README.md](ventoy/README.md).
+2. Boot from the USB drive (you might need to customize the boot order in your BIOS).
    If you face `Verification Failed: (0x1A) Security Violation`, see [troubleshooting.md](ventoy/troubleshooting.md).
-2. Select the Windows 11 image corresponding to the machine's architecture (e.g. x64)
-3. Select `Boot in normal mode`
-4. Select `unattended-debloated-wsl-dev-drive.xml` to install a debloated Windows (cleaned by Winhance)
+3. Select the Windows 11 image corresponding to the machine's architecture (e.g. x64)
+4. Select `Boot in normal mode`
+5. Select `unattended-debloated-wsl-dev-drive.xml` to install a debloated Windows (cleaned by Winhance)
 
 > [!TIP]
 > On the `Name your device` page, enter your PC name and select `Show advanced options`.
