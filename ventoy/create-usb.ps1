@@ -14,6 +14,8 @@ Automates the steps of how-to-build.md:
 - checks that all the files referenced by ventoy.json are present on the drive
 
 A full install erases everything on the selected drive, and asks for confirmation first.
+AutoPlay is temporarily disabled while the script runs, so that Windows doesn't open an
+Explorer window for the volumes appearing on the drive.
 Requires administrator privileges, and asks for elevation when not already elevated.
 
 .EXAMPLE
@@ -88,6 +90,38 @@ function Get-FreeDriveLetter {
         if ($usedLetters -notcontains [char]$code) { return [char]$code }
     }
     throw 'No free drive letters are available.'
+}
+
+# The Ventoy CLI has no option to prevent Windows from opening an Explorer window for every
+# volume that appears while the drive is being set up (freshly formatted partitions, letters
+# being assigned...). These two functions work around that by turning AutoPlay off for the
+# duration of the script (restoring the previous state afterwards, even on failure).
+function Disable-AutoPlay {
+    $policies = @(
+        @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoDriveTypeAutoRun'; Off = 255 },
+        @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers'; Name = 'DisableAutoplay'; Off = 1 }
+    )
+    foreach ($policy in $policies) {
+        $existing = Get-ItemProperty -Path $policy.Path -Name $policy.Name -ErrorAction SilentlyContinue
+        [pscustomobject]@{
+            Path  = $policy.Path
+            Name  = $policy.Name
+            Value = if ($existing) { $existing.($policy.Name) } else { $null }
+        }
+        if (-not (Test-Path $policy.Path)) { New-Item -Path $policy.Path -Force | Out-Null }
+        New-ItemProperty -Path $policy.Path -Name $policy.Name -Value $policy.Off -PropertyType DWord -Force | Out-Null
+    }
+}
+
+function Restore-AutoPlay {
+    param([pscustomobject[]]$Saved)
+    foreach ($entry in $Saved) {
+        if ($null -ne $entry.Value) {
+            Set-ItemProperty -Path $entry.Path -Name $entry.Name -Value $entry.Value
+        } else {
+            Remove-ItemProperty -Path $entry.Path -Name $entry.Name -ErrorAction SilentlyContinue
+        }
+    }
 }
 
 function Test-DiskIsVentoy {
@@ -224,7 +258,10 @@ function Get-MissingReferencedFiles {
     }
 }
 
+$autoplayState = $null
 try {
+    $autoplayState = Disable-AutoPlay
+
     $disk = Select-TargetDisk -Number $DiskNumber -AllowNonUsb:$NoUsbCheck
 
     $operation = if ($Install) { 'Install' }
@@ -294,8 +331,11 @@ try {
     Write-Host ''
     Write-Host "Done! The Ventoy USB drive is ready at $usbRoot" -ForegroundColor Green
     if ($Pause) { Read-Host 'Press Enter to close this window' | Out-Null }
+    exit 0
 } catch {
     Write-Host "ERROR: $($_.Exception.Message)" -ForegroundColor Red
     if ($Pause) { Read-Host 'Press Enter to close this window' | Out-Null }
     exit 1
+} finally {
+    if ($autoplayState) { Restore-AutoPlay $autoplayState }
 }
