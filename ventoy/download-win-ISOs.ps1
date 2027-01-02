@@ -230,5 +230,4 @@ foreach ($arch in $architectures) {
 }
 
 Write-Host ''
-Write-Host 'Done!' -ForegroundColor Green
-Write-Host 'The ISOs are in the output folder, ready to be set up on a Ventoy USB drive by create-usb.ps1.'
+Write-Host 'Done! The Windows 11 ISOs are ready in $OutputDir' -ForegroundColor Green
